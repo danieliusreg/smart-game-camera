@@ -1,5 +1,6 @@
 import numpy as np
 from config import *
+import joblib
 
 def pd_controller(env):
     kp = 4.0
@@ -124,3 +125,35 @@ def mpc_controller(env):
                 best_action = action.copy()
 
     return best_action
+
+
+# Išmokytų MLP modelių užkrovimas
+mlp_models = {
+    42: joblib.load("models/mlp_seed_42.joblib"),
+    123: joblib.load("models/mlp_seed_123.joblib")
+}
+
+
+# MLP valdiklis
+def mlp_controller(env, seed=42):
+
+    # Padėties paklaida
+    error = env.player_pos - env.camera_pos
+
+    # Greičių skirtumas
+    velocity_error = env.player_vel - env.camera_vel
+
+    # Neuroninio tinklo įvestys
+    features = np.concatenate([
+        error,
+        velocity_error,
+        env.previous_action
+    ])
+
+    # Išmokyto modelio pasirinkimas
+    model = mlp_models[seed]
+
+    # Pagreičio prognozavimas
+    action = model.predict([features])[0]
+
+    return action * MAX_CAMERA_ACCELERATION

@@ -1,0 +1,3 @@
+training_seed,training_time_seconds,training_samples,epochs,max_epochs,loss,model_parameters
+42,2.1593428000014683,72000,15,100,5.6801038873871286e-05,290
+123,1.8946190999995451,72000,14,100,7.326699576196668e-05,290

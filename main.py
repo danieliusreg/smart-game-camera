@@ -1,7 +1,8 @@
 import pygame
 from config import *
 from environment import Environment
-from controllers import pd_controller, fuzzy_controller, mpc_controller
+from controllers import pd_controller, fuzzy_controller, mpc_controller, mlp_controller
+from scenarios import SCENARIOS
 
 pygame.init()
 
@@ -17,10 +18,13 @@ env = Environment()
 controllers = {
     "PD": pd_controller,
     "Fuzzy": fuzzy_controller,
-    "MPC": mpc_controller
+    "MPC": mpc_controller,
+    "MLP": mlp_controller
 }
 
 selected_method = "PD"
+
+selected_scenario = 1
 
 running = True
 paused = False
@@ -36,24 +40,44 @@ while running:
 
             if event.key == pygame.K_1:
                 selected_method = "PD"
-                env.reset()
+                env.reset(selected_scenario)
                 paused = False
 
             elif event.key == pygame.K_2:
                 selected_method = "Fuzzy"
-                env.reset()
+                env.reset(selected_scenario)
                 paused = False
 
             elif event.key == pygame.K_3:
                 selected_method = "MPC"
-                env.reset()
+                env.reset(selected_scenario)
+                paused = False
+
+            elif event.key == pygame.K_4:
+                selected_method = "MLP"
+                env.reset(selected_scenario)
+                paused = False    
+
+            elif event.key == pygame.K_F1:
+                selected_scenario = 1
+                env.reset(selected_scenario)
+                paused = False
+
+            elif event.key == pygame.K_F2:
+                selected_scenario = 2
+                env.reset(selected_scenario)
+                paused = False
+
+            elif event.key == pygame.K_F3:
+                selected_scenario = 3
+                env.reset(selected_scenario)
                 paused = False
 
             elif event.key == pygame.K_SPACE:
                 paused = not paused
 
             elif event.key == pygame.K_r:
-                env.reset()
+                env.reset(selected_scenario)
                 paused = False
 
             elif event.key == pygame.K_ESCAPE:
@@ -89,7 +113,7 @@ while running:
         screen,
         (255, 200, 70),
         env.camera_pos.astype(int),
-        env.player_pos.astype(int),
+        env.true_player_pos.astype(int),
         2
     )
 
@@ -97,7 +121,7 @@ while running:
     pygame.draw.circle(
         screen,
         PLAYER_COLOR,
-        env.player_pos.astype(int),
+        env.true_player_pos.astype(int),
         PLAYER_RADIUS
     )
 
@@ -122,7 +146,8 @@ while running:
         "Išmani žaidimo kamera",
         f"Metodas: {selected_method}",
         f"Laikas: {env.time:.2f} / {DURATION} s",
-        f"Būsena: {status}"
+        f"Būsena: {status}",
+        f"Scenarijus: {SCENARIOS[selected_scenario]}",
     ]
 
     for i, text in enumerate(texts):
@@ -132,11 +157,18 @@ while running:
         )
 
     # Valdymo instrukcijos
-    instructions = "1 - PD | 2 - Fuzzy | 3 - MPC | SPACE - Pauzė | R - Iš naujo | ESC - Išeiti"
+        instructions = "1 - PD | 2 - Fuzzy | 3 - MPC | 4 - MLP | SPACE - Pauzė | R - Iš naujo | ESC - Išeiti"
 
     screen.blit(
         font.render(instructions, True, WHITE),
-        (20, HEIGHT - 40)
+        (20, HEIGHT - 65)
+    )
+
+    scenario_instructions = "F1 - Įprastas | F2 - Staigūs posūkiai | F3 - Greitis ir triukšmas"
+
+    screen.blit(
+        font.render(scenario_instructions, True, WHITE),
+        (20, HEIGHT - 35)
     )
 
     pygame.display.flip()
