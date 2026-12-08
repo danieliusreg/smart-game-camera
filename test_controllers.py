@@ -4,7 +4,8 @@ from controllers import (
     pd_controller,
     fuzzy_controller,
     mpc_controller,
-    mlp_controller
+    mlp_controller,
+    mlp_v2_controller
 )
 from config import *
 
@@ -84,7 +85,9 @@ controllers = {
     "Fuzzy": fuzzy_controller,
     "MPC": mpc_controller,
     "MLP 42": lambda env: mlp_controller(env, 42),
-    "MLP 123": lambda env: mlp_controller(env, 123)
+    "MLP 123": lambda env: mlp_controller(env, 123),
+    "MLP V2 42": lambda env: mlp_v2_controller(env, 42),
+    "MLP V2 123": lambda env: mlp_v2_controller(env, 123)
 }
 
 for name, controller in controllers.items():
