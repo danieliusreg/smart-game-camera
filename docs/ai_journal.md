@@ -38,3 +38,25 @@ Visos trys patikros sėkmingos. Vizualiai patikrinta, kad kamera seka veikėją.
 **Priimtas sprendimas:** Palikti PD valdiklį kaip bazinį palyginimo metodą.
 
 **Pagrindimas:** Valdiklis veikia pagal numatytą formulę ir laikosi nustatytų ribų. Parametrų optimalumas dar nevertintas.
+
+## MLP patobulinimas – atsparumas stebėjimo triukšmui
+
+**Data:** 2026-12-08
+
+**Užduotis AI:** Išanalizuoti derinimo eksperimentų rezultatus ir pasiūlyti vieną pagrįstą valdymo metodo patobulinimą.
+
+**Nustatyta problema:** Trečiajame scenarijuje MLP modelis su sėkla 42 bandyme validation_3_6 pasiekė 111,76 px RMS sekimo paklaidą, o veikėjas už kadro buvo 13,58 % laiko. Bandymas neatitiko nustatyto sėkmės kriterijaus.
+
+**AI pasiūlymas:** Papildyti mokymo įvestis padėties ir greičio triukšmu, nekeičiant eksperto komandų, modelio architektūros ir mokymo biudžeto.
+
+**Priimtas sprendimas:** Sukurti atskirą MLP V2 versiją ir pakartoti mokymą su sėklomis 42 ir 123.
+
+**Hipotezė:** Modelis taps atsparesnis stebėjimo triukšmui, sumažės sekimo paklaida ir laikas už kadro.
+
+**Patikrinimas:** Bus atliktas pakartotinis vertinimas. Pradiniai modeliai išsaugomi prieš patobulinimą. Galutinio testavimo duomenys mokymui nenaudojami.
+
+**Patikrinimo rezultatai:** Atlikta 60 papildomų derinimo eksperimentų. Vidutinis RMS komandos pokytis sumažėjo nuo 44,25 iki 27,70 (37,4 %), tačiau RMS sekimo paklaida padidėjo nuo 40,68 iki 51,92 px (27,6 %).
+
+**Hipotezės įvertinimas:** Hipotezė pasitvirtino iš dalies. Valdymas tapo sklandesnis, tačiau bendras sekimo tikslumas suprastėjo. Konkrečiame validation_3_6 bandyme su sėkla 42 laikas už kadro sumažėjo nuo 13,58 % iki 4,75 %.
+
+**Išvada:** Patobulinimas atskleidė kompromisą tarp valdymo sklandumo ir sekimo tikslumo. Abi modelio versijos išsaugomos galutiniam vertinimui.

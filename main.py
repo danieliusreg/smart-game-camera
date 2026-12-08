@@ -3,8 +3,14 @@ import time
 from metrics import Metrics
 from config import *
 from environment import Environment
-from controllers import pd_controller, fuzzy_controller, mpc_controller, mlp_controller
 from scenarios import SCENARIOS
+from controllers import (
+    pd_controller,
+    fuzzy_controller,
+    mpc_controller,
+    mlp_controller,
+    mlp_v2_controller
+)
 
 pygame.init()
 
@@ -23,7 +29,8 @@ controllers = {
     "PD": pd_controller,
     "Fuzzy": fuzzy_controller,
     "MPC": mpc_controller,
-    "MLP": mlp_controller
+    "MLP": mlp_controller,
+    "MLP V2": mlp_v2_controller
 }
 
 selected_method = "PD"
@@ -64,7 +71,13 @@ while running:
                 selected_method = "MLP"
                 env.reset(selected_scenario)
                 metrics.reset()
-                paused = False    
+                paused = False  
+
+            elif event.key == pygame.K_5:
+                selected_method = "MLP V2"
+                env.reset(selected_scenario)
+                metrics.reset()
+                paused = False  
 
             elif event.key == pygame.K_F1:
                 selected_scenario = 1
@@ -199,7 +212,7 @@ while running:
         )
 
     # Valdymo instrukcijos
-        instructions = "1 - PD | 2 - Fuzzy | 3 - MPC | 4 - MLP | SPACE - Pauzė | R - Iš naujo | ESC - Išeiti"
+    instructions = "1 - PD | 2 - Fuzzy | 3 - MPC | 4 - MLP V1 | 5 - MLP V2 | SPACE - Pauzė | R - Iš naujo | ESC - Išeiti"
 
     screen.blit(
         font.render(instructions, True, WHITE),

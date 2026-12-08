@@ -157,3 +157,29 @@ def mlp_controller(env, seed=42):
     action = model.predict([features])[0]
 
     return action * MAX_CAMERA_ACCELERATION
+
+# Patobulintų MLP modelių užkrovimas
+mlp_v2_models = {
+    42: joblib.load("models/mlp_v2_seed_42.joblib"),
+    123: joblib.load("models/mlp_v2_seed_123.joblib")
+}
+
+
+# Patobulintas MLP valdiklis
+def mlp_v2_controller(env, seed=42):
+
+    error = env.player_pos - env.camera_pos
+
+    velocity_error = env.player_vel - env.camera_vel
+
+    features = np.concatenate([
+        error,
+        velocity_error,
+        env.previous_action
+    ])
+
+    model = mlp_v2_models[seed]
+
+    action = model.predict([features])[0]
+
+    return action * MAX_CAMERA_ACCELERATION
