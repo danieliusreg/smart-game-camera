@@ -39,7 +39,7 @@ Visos trys patikros sėkmingos. Vizualiai patikrinta, kad kamera seka veikėją.
 
 **Pagrindimas:** Valdiklis veikia pagal numatytą formulę ir laikosi nustatytų ribų. Parametrų optimalumas dar nevertintas.
 
-## MLP patobulinimas – atsparumas stebėjimo triukšmui
+## 3 sprendimas – MLP patobulinimas – atsparumas stebėjimo triukšmui
 
 **Data:** 2026-12-08
 
@@ -60,3 +60,33 @@ Visos trys patikros sėkmingos. Vizualiai patikrinta, kad kamera seka veikėją.
 **Hipotezės įvertinimas:** Hipotezė pasitvirtino iš dalies. Valdymas tapo sklandesnis, tačiau bendras sekimo tikslumas suprastėjo. Konkrečiame validation_3_6 bandyme su sėkla 42 laikas už kadro sumažėjo nuo 13,58 % iki 4,75 %.
 
 **Išvada:** Patobulinimas atskleidė kompromisą tarp valdymo sklandumo ir sekimo tikslumo. Abi modelio versijos išsaugomos galutiniam vertinimui.
+
+## 4 sprendimas – rezultatų matavimas ir patikros
+
+**Užduotis AI:** Sukurti RMS paklaidos, matomumo, komandų pokyčio ir delsos matavimą bei automatines patikras.
+
+**AI pasiūlymas:** Kaupti kvadratines paklaidas kiekviename žingsnyje ir apskaičiuoti RMS bandymo pabaigoje. Matomumui tikrinti visą veikėjo apskritimą.
+
+**Patikrinimas:** Vartotojas paleido test_metrics.py ir test_controllers.py, visos terminale išvardytos patikros praėjo. Rankinis RMS pavyzdys: sqrt(30² + 40²) = 50 px, programos rezultatas 50 px. Taip pat patikrintos kryptys, MPC būsenos nekeičiamumas ir triukšmo atkuriamumas.
+
+**Sprendimas ir pagrindimas:** Palikti matavimo formules; ribotuvų suveikimus skirti nuo pažeidimų.
+
+## 5 sprendimas – galutinių rezultatų vaizdavimas
+
+**Užduotis AI:** Parengti grafikus iš galutinių CSV rezultatų ir laiko eilučių.
+
+**AI pasiūlymas:** Lyginti scenarijus, delsą logaritminėje skalėje, mokymo kreives ir MLP versijų pokyčius. Papildomai pakartoti test_3_9 su visais variantais nekeičiat parametrų.
+
+**Patikrinimas:** Vartotojas sugeneravo ir pateikė septynis grafikus. Vizualiai patikrintos ašys, legendos ir kreivės. Laiko eilučių CSV dar reikia sutikrinti su galutinių rezultatų failu.
+
+**Sprendimas ir pagrindimas:** Grafikus naudoti ataskaitai, pirmojo grafiko legendą prireikus perkelti. Galutinio testo rezultatais valdikliai neperderinami.
+
+## 6 sprendimas – atkuriamumo taisymas
+
+**Užduotis AI:** Patikrinti GitHub projektą ir sutvarkyti dokumentaciją bei paleidimo kliūtis.
+
+**AI pasiūlymas:** MLP modelius užkrauti tik tada, kai jų reikia, ir laikyti atmintyje, kad PD eksperto duomenis būtų galima generuoti net nesant išmokytų modelių.
+
+**Patikrinimas:** Peržiūrėtas pirminis kodas: modeliai buvo užkraunami importuojant controllers.py. Pakeitimas pateikiamas atskiroje šakoje; dar reikia patikrinti mokymą švarioje kopijoje ir valdiklių testus. Pirmojo MLP iškvietimo delsa po pakeitimo gali apimti modelio įkėlimą.
+
+**Sprendimas ir pagrindimas:** Siūlomas techninis atkuriamumo taisymas, nekeičiantis valdiklių formulių, modelių svorių ar išsaugotų eksperimentų rezultatų. Galutinis priėmimas po komandos patikros.
