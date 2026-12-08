@@ -75,9 +75,9 @@ Visos trys patikros sėkmingos. Vizualiai patikrinta, kad kamera seka veikėją.
 
 **Užduotis AI:** Parengti grafikus iš galutinių CSV rezultatų ir laiko eilučių.
 
-**AI pasiūlymas:** Lyginti scenarijus, delsą logaritminėje skalėje, mokymo kreives ir MLP versijų pokyčius. Papildomai pakartoti test_3_9 su visais variantais nekeičiat parametrų.
+**AI pasiūlymas:** Lyginti scenarijus, delsą logaritminėje skalėje, mokymo kreives ir MLP versijų pokyčius. Papildomai pakartoti test_3_9 su visais variantais nekeičiant parametrų.
 
-**Patikrinimas:** Vartotojas sugeneravo ir pateikė septynis grafikus. Vizualiai patikrintos ašys, legendos ir kreivės. Laiko eilučių CSV dar reikia sutikrinti su galutinių rezultatų failu.
+**Patikrinimas:** Vartotojas sugeneravo ir pateikė septynis grafikus. Vizualiai patikrintos ašys, legendos ir kreivės. Pakartotinio test_3_9 bandymo 8400 įrašų RMS paklaidos perskaičiuotos iš timeseries.csv; visų septynių variantų reikšmės sutapo su ankstesniais rezultatais iki 0,01 px. Kiti rodikliai šiuo būdu netikrinti.
 
 **Sprendimas ir pagrindimas:** Grafikus naudoti ataskaitai, pirmojo grafiko legendą prireikus perkelti. Galutinio testo rezultatais valdikliai neperderinami.
 
@@ -87,6 +87,6 @@ Visos trys patikros sėkmingos. Vizualiai patikrinta, kad kamera seka veikėją.
 
 **AI pasiūlymas:** MLP modelius užkrauti tik tada, kai jų reikia, ir laikyti atmintyje, kad PD eksperto duomenis būtų galima generuoti net nesant išmokytų modelių.
 
-**Patikrinimas:** Peržiūrėtas pirminis kodas: modeliai buvo užkraunami importuojant controllers.py. Pakeitimas pateikiamas atskiroje šakoje; dar reikia patikrinti mokymą švarioje kopijoje ir valdiklių testus. Pirmojo MLP iškvietimo delsa po pakeitimo gali apimti modelio įkėlimą.
+**Patikrinimas:** Peržiūrėtas pirminis kodas: modeliai buvo užkraunami importuojant controllers.py. Pakeitimas pateiktas atskiroje šakoje. Vartotojas paleido atnaujintas valdiklių ir statistikos patikras; pateiktame išraše patvirtintos abi V2 sėklos, tačiau MPC judėjimo ribų eilutė nepateikta. Laikinai pervadinus models aplanką, PD importas suveikė. Atskiroje laikinoje kopijoje be modelių, naudojant esamą Python 3.11.9 virtualią aplinką, sėkmingai paleisti train.py ir train_v2.py: visų keturių modelių epochų skaičiai (15, 14, 16, 16) ir nuostoliai (0,000057; 0,000073; 0,000126; 0,000095) sutapo pateiktu tikslumu. Naujos aplinkos diegimas ir svorių tapatumas netikrinti. Pirmojo MLP iškvietimo delsa po pakeitimo gali apimti modelio įkėlimą.
 
-**Sprendimas ir pagrindimas:** Siūlomas techninis atkuriamumo taisymas, nekeičiantis valdiklių formulių, modelių svorių ar išsaugotų eksperimentų rezultatų. Galutinis priėmimas po komandos patikros.
+**Sprendimas ir pagrindimas:** Patikrintas techninis atkuriamumo taisymas, nekeičiantis valdiklių formulių, modelių svorių ar išsaugotų eksperimentų rezultatų. Galutinis priėmimas po komandos patikros.
