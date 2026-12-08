@@ -1,4 +1,6 @@
 import numpy as np
+import json
+import os
 
 
 def generate_cases(split, seed, count, scenarios):
@@ -39,6 +41,18 @@ TEST_CASES = generate_cases(
 
 
 if __name__ == "__main__":
-    print("Mokymo sąlygos:", len(TRAIN_CASES))
-    print("Derinimo sąlygos:", len(VALIDATION_CASES))
-    print("Testavimo sąlygos:", len(TEST_CASES))
+
+    os.makedirs("data", exist_ok=True)
+
+    datasets = {
+        "train": TRAIN_CASES,
+        "validation": VALIDATION_CASES,
+        "test": TEST_CASES
+    }
+
+    for name, cases in datasets.items():
+
+        with open(f"data/{name}_cases.json", "w", encoding="utf-8") as file:
+            json.dump(cases, file, indent=4)
+
+        print(f"{name}: išsaugota {len(cases)} sąlygų")

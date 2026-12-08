@@ -1,4 +1,6 @@
 import pygame
+import time
+from metrics import Metrics
 from config import *
 from environment import Environment
 from controllers import pd_controller, fuzzy_controller, mpc_controller, mlp_controller
@@ -13,6 +15,8 @@ clock = pygame.time.Clock()
 font = pygame.font.SysFont("Arial", 20)
 
 env = Environment()
+
+metrics = Metrics()
 
 # Valdymo metodai
 controllers = {
@@ -41,36 +45,43 @@ while running:
             if event.key == pygame.K_1:
                 selected_method = "PD"
                 env.reset(selected_scenario)
+                metrics.reset()
                 paused = False
 
             elif event.key == pygame.K_2:
                 selected_method = "Fuzzy"
                 env.reset(selected_scenario)
+                metrics.reset()
                 paused = False
 
             elif event.key == pygame.K_3:
                 selected_method = "MPC"
                 env.reset(selected_scenario)
+                metrics.reset()
                 paused = False
 
             elif event.key == pygame.K_4:
                 selected_method = "MLP"
                 env.reset(selected_scenario)
+                metrics.reset()
                 paused = False    
 
             elif event.key == pygame.K_F1:
                 selected_scenario = 1
                 env.reset(selected_scenario)
+                metrics.reset()
                 paused = False
 
             elif event.key == pygame.K_F2:
                 selected_scenario = 2
                 env.reset(selected_scenario)
+                metrics.reset()
                 paused = False
 
             elif event.key == pygame.K_F3:
                 selected_scenario = 3
                 env.reset(selected_scenario)
+                metrics.reset()
                 paused = False
 
             elif event.key == pygame.K_SPACE:
@@ -78,6 +89,7 @@ while running:
 
             elif event.key == pygame.K_r:
                 env.reset(selected_scenario)
+                metrics.reset()
                 paused = False
 
             elif event.key == pygame.K_ESCAPE:
@@ -85,8 +97,19 @@ while running:
 
     # Simuliacijos atnaujinimas
     if not paused and round(env.time / DT) < round(DURATION / DT):
+
+        # Valdiklio skaičiavimo trukmė
+        start = time.perf_counter()
+
         action = controllers[selected_method](env)
+
+        delay_ms = (time.perf_counter() - start) * 1000
+
+        # Simuliacijos atnaujinimas
         env.step(action)
+
+        # Rezultatų matavimas
+        metrics.update(env, delay_ms)
 
     # Fonas
     screen.fill(BACKGROUND)
@@ -154,6 +177,25 @@ while running:
         screen.blit(
             font.render(text, True, WHITE),
             (20, 20 + i * 28)
+        )
+
+    # Rezultatų rodymas
+    stats = metrics.summary()
+
+    statistics = [
+        f"RMS paklaida: {stats['rms_error']:.2f} px",
+        f"Laikas už kadro: {stats['outside_percent']:.2f} %",
+        f"RMS komandos pokytis: {stats['rms_action_change']:.2f}",
+        f"Sprendimo delsa: {stats['mean_delay_ms']:.3f} ms",
+        f"Pagreičio ribotuvas: {env.acceleration_limits}",
+        f"Greičio ribotuvas: {env.speed_limits}",
+        f"Ribų pažeidimai: {stats['violation_count']}"
+    ]
+
+    for i, text in enumerate(statistics):
+        screen.blit(
+            font.render(text, True, WHITE),
+            (WIDTH - 350, 20 + i * 28)
         )
 
     # Valdymo instrukcijos

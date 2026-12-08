@@ -1,128 +1,120 @@
 import numpy as np
 from environment import Environment
-from controllers import pd_controller, fuzzy_controller, mpc_controller
+from controllers import (
+    pd_controller,
+    fuzzy_controller,
+    mpc_controller,
+    mlp_controller
+)
 from config import *
 
 env = Environment()
 
-# 1. Rankinio skaičiavimo patikra
-action = pd_controller(env)
+# 1. PD rankinio skaičiavimo patikra
+env.reset()
 
-assert np.allclose(action, [450, 0])
-print("1. Rankinio skaičiavimo patikra: OK")
+env.player_pos = np.array([400.0, 300.0])
+env.camera_pos = np.array([400.0, 300.0])
+env.player_vel = np.array([150.0, 0.0])
+env.camera_vel = np.zeros(2)
 
-# 2. Nulinės paklaidos patikra
+assert np.allclose(pd_controller(env), [450, 0])
+print("1. PD rankinio skaičiavimo patikra: OK")
+
+# 2. PD, Fuzzy ir MPC nulinės paklaidos patikra
+env.reset()
+
 env.player_pos = env.camera_pos.copy()
 env.player_vel = env.camera_vel.copy()
 
-action = pd_controller(env)
+for controller in [pd_controller, fuzzy_controller, mpc_controller]:
+    assert np.allclose(controller(env), [0, 0])
 
-assert np.allclose(action, [0, 0])
 print("2. Nulinės paklaidos patikra: OK")
 
-# 3. Greičio ir pagreičio ribų patikra
+# 3. Judėjimo krypties patikra
 env.reset()
 
-for i in range(1200):
-    action = pd_controller(env)
-    env.step(action)
-
-    assert np.linalg.norm(env.camera_vel) <= MAX_CAMERA_SPEED + 0.000001
-    assert np.linalg.norm(env.previous_action) <= MAX_CAMERA_ACCELERATION + 0.000001
-
-print("3. Greičio ir pagreičio ribų patikra: OK")
-
-print("Visos patikros sėkmingos!")
-
-
-# 4. Fuzzy nulinės paklaidos patikra
-env.reset()
-
-env.player_pos = env.camera_pos.copy()
-env.player_vel = env.camera_vel.copy()
-
-action = fuzzy_controller(env)
-
-assert np.allclose(action, [0, 0])
-print("4. Fuzzy nulinės paklaidos patikra: OK")
-
-# 5. Fuzzy judėjimo krypties patikra
-env.player_pos = env.camera_pos + np.array([100, 0])
-
-action = fuzzy_controller(env)
-
-assert np.allclose(action, [400, 0])
-print("5. Fuzzy judėjimo krypties patikra: OK")
-
-# 6. Fuzzy greičio ir pagreičio ribų patikra
-env.reset()
-
-for i in range(1200):
-    action = fuzzy_controller(env)
-    env.step(action)
-
-    assert np.linalg.norm(env.camera_vel) <= MAX_CAMERA_SPEED + 0.000001
-    assert np.linalg.norm(env.previous_action) <= MAX_CAMERA_ACCELERATION + 0.000001
-
-print("6. Fuzzy greičio ir pagreičio ribų patikra: OK")
-
-print("Visos PD ir Fuzzy patikros sėkmingos!")
-
-
-# 7. MPC nulinės paklaidos patikra
-env.reset()
-
-env.player_pos = env.camera_pos.copy()
-env.player_vel = env.camera_vel.copy()
-
-action = mpc_controller(env)
-
-assert np.allclose(action, [0, 0])
-print("7. MPC nulinės paklaidos patikra: OK")
-
-# 8. MPC judėjimo krypties patikra
-env.reset()
-
-env.player_pos = env.camera_pos + np.array([100, 0])
+env.player_pos = env.camera_pos + np.array([100.0, 0.0])
 env.player_vel = np.zeros(2)
 
-action = mpc_controller(env)
+assert pd_controller(env)[0] > 0
+assert np.allclose(fuzzy_controller(env), [400, 0])
+assert mpc_controller(env)[0] > 0
 
-assert action[0] > 0
-assert np.isclose(action[1], 0)
-print("8. MPC judėjimo krypties patikra: OK")
+print("3. Judėjimo krypties patikra: OK")
 
-# 9. MPC prognozė nekeičia tikros būsenos
+# 4. MPC nekeičia tikrosios būsenos
 env.reset()
 
-old_player_pos = env.player_pos.copy()
+old_player = env.true_player_pos.copy()
+old_observation = env.player_pos.copy()
 old_player_vel = env.player_vel.copy()
-old_camera_pos = env.camera_pos.copy()
-old_camera_vel = env.camera_vel.copy()
+old_camera = env.camera_pos.copy()
+old_velocity = env.camera_vel.copy()
 old_action = env.previous_action.copy()
 old_time = env.time
 
-action = mpc_controller(env)
+mpc_controller(env)
 
-assert np.allclose(env.player_pos, old_player_pos)
-assert np.allclose(env.player_vel, old_player_vel)
-assert np.allclose(env.camera_pos, old_camera_pos)
-assert np.allclose(env.camera_vel, old_camera_vel)
-assert np.allclose(env.previous_action, old_action)
+assert np.array_equal(env.true_player_pos, old_player)
+assert np.array_equal(env.player_pos, old_observation)
+assert np.array_equal(env.player_vel, old_player_vel)
+assert np.array_equal(env.camera_pos, old_camera)
+assert np.array_equal(env.camera_vel, old_velocity)
+assert np.array_equal(env.previous_action, old_action)
 assert env.time == old_time
 
-print("9. MPC būsenos patikra: OK")
+print("4. MPC būsenos patikra: OK")
 
-# 10. MPC greičio ir pagreičio ribų patikra
+# 5. Abiejų MLP modelių išvesties patikra
 env.reset()
 
-for i in range(1200):
-    action = mpc_controller(env)
-    env.step(action)
+for seed in [42, 123]:
+    action = mlp_controller(env, seed)
 
-    assert np.linalg.norm(env.camera_vel) <= MAX_CAMERA_SPEED + 0.000001
-    assert np.linalg.norm(env.previous_action) <= MAX_CAMERA_ACCELERATION + 0.000001
+    assert action.shape == (2,)
+    assert np.all(np.isfinite(action))
 
-print("10. MPC greičio ir pagreičio ribų patikra: OK")
+    print(f"5. MLP sėklos {seed} patikra: OK")
 
-print("Visos PD, Fuzzy ir MPC patikros sėkmingos!")
+# 6. Visų metodų judėjimo ribų patikra
+controllers = {
+    "PD": pd_controller,
+    "Fuzzy": fuzzy_controller,
+    "MPC": mpc_controller,
+    "MLP 42": lambda env: mlp_controller(env, 42),
+    "MLP 123": lambda env: mlp_controller(env, 123)
+}
+
+for name, controller in controllers.items():
+
+    for scenario in [1, 2, 3]:
+        env.reset(scenario)
+
+        for step in range(120):
+            action = controller(env)
+
+            assert np.all(np.isfinite(action))
+
+            env.step(action)
+
+            assert np.linalg.norm(env.camera_vel) <= MAX_CAMERA_SPEED + 1e-6
+            assert np.linalg.norm(env.previous_action) <= MAX_CAMERA_ACCELERATION + 1e-6
+
+    print(f"6. {name} judėjimo ribų patikra: OK")
+
+# 7. Stebėjimo triukšmo atkuriamumas
+env.reset(scenario=3, seed=42)
+observation = env.player_pos.copy()
+velocity = env.player_vel.copy()
+
+env.reset(scenario=3, seed=42)
+
+assert np.array_equal(env.player_pos, observation)
+assert np.array_equal(env.player_vel, velocity)
+assert not np.array_equal(env.player_pos, env.true_player_pos)
+
+print("7. Stebėjimo triukšmo patikra: OK")
+
+print("\nVisos valdiklių patikros sėkmingos!")

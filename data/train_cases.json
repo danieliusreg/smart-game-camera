@@ -1,0 +1,422 @@
+[
+    {
+        "test_case_id": "train_1_1",
+        "scenario": 1,
+        "phase": 5.009889783012054,
+        "speed": 1.0386216107871549,
+        "seed": 80263
+    },
+    {
+        "test_case_id": "train_1_2",
+        "scenario": 1,
+        "phase": 0.25770942416526843,
+        "speed": 1.1894617580424858,
+        "seed": 288863
+    },
+    {
+        "test_case_id": "train_1_3",
+        "scenario": 1,
+        "phase": 3.5788302243881303,
+        "speed": 1.1161052657674886,
+        "seed": 924844
+    },
+    {
+        "test_case_id": "train_1_4",
+        "scenario": 1,
+        "phase": 4.128926685550471,
+        "speed": 0.8759965893550893,
+        "seed": 910339
+    },
+    {
+        "test_case_id": "train_1_5",
+        "scenario": 1,
+        "phase": 5.8888738837635985,
+        "speed": 0.9138960200070595,
+        "seed": 322427
+    },
+    {
+        "test_case_id": "train_1_6",
+        "scenario": 1,
+        "phase": 3.486218872682139,
+        "speed": 1.039964909252909,
+        "seed": 629273
+    },
+    {
+        "test_case_id": "train_1_7",
+        "scenario": 1,
+        "phase": 3.211488632169904,
+        "speed": 1.1983108416874204,
+        "seed": 128543
+    },
+    {
+        "test_case_id": "train_1_8",
+        "scenario": 1,
+        "phase": 4.626135458415045,
+        "speed": 0.9976647114513238,
+        "seed": 501946
+    },
+    {
+        "test_case_id": "train_1_9",
+        "scenario": 1,
+        "phase": 5.986046959033137,
+        "speed": 1.1914487685478237,
+        "seed": 882632
+    },
+    {
+        "test_case_id": "train_1_10",
+        "scenario": 1,
+        "phase": 1.93155157675323,
+        "speed": 1.1448722604476997,
+        "seed": 393568
+    },
+    {
+        "test_case_id": "train_1_11",
+        "scenario": 1,
+        "phase": 4.7959493722136965,
+        "speed": 1.0765722530859994,
+        "seed": 704416
+    },
+    {
+        "test_case_id": "train_1_12",
+        "scenario": 1,
+        "phase": 2.3385907960570806,
+        "speed": 0.8526593582373027,
+        "seed": 408517
+    },
+    {
+        "test_case_id": "train_1_13",
+        "scenario": 1,
+        "phase": 3.752984926521385,
+        "speed": 0.8329605481754598,
+        "seed": 829474
+    },
+    {
+        "test_case_id": "train_1_14",
+        "scenario": 1,
+        "phase": 3.93670216273576,
+        "speed": 0.805870412114156,
+        "seed": 274572
+    },
+    {
+        "test_case_id": "train_1_15",
+        "scenario": 1,
+        "phase": 5.007193031897184,
+        "speed": 0.8289596312193835,
+        "seed": 229735
+    },
+    {
+        "test_case_id": "train_1_16",
+        "scenario": 1,
+        "phase": 3.279303093182544,
+        "speed": 0.8908987850533916,
+        "seed": 524120
+    },
+    {
+        "test_case_id": "train_1_17",
+        "scenario": 1,
+        "phase": 5.735869297973568,
+        "speed": 0.9363855403300135,
+        "seed": 885622
+    },
+    {
+        "test_case_id": "train_1_18",
+        "scenario": 1,
+        "phase": 5.204301669303561,
+        "speed": 1.0627811799201847,
+        "seed": 504707
+    },
+    {
+        "test_case_id": "train_1_19",
+        "scenario": 1,
+        "phase": 2.308334446842511,
+        "speed": 0.8385089631454044,
+        "seed": 142693
+    },
+    {
+        "test_case_id": "train_1_20",
+        "scenario": 1,
+        "phase": 3.537402803498125,
+        "speed": 1.0328651569815026,
+        "seed": 955805
+    },
+    {
+        "test_case_id": "train_1_21",
+        "scenario": 1,
+        "phase": 3.5828716321948386,
+        "speed": 0.8595495733025806,
+        "seed": 723361
+    },
+    {
+        "test_case_id": "train_1_22",
+        "scenario": 1,
+        "phase": 3.3790051219688957,
+        "speed": 1.032395273971124,
+        "seed": 560048
+    },
+    {
+        "test_case_id": "train_1_23",
+        "scenario": 1,
+        "phase": 1.1096939705152942,
+        "speed": 1.083847564779682,
+        "seed": 137187
+    },
+    {
+        "test_case_id": "train_1_24",
+        "scenario": 1,
+        "phase": 1.9491896357972864,
+        "speed": 0.8427421879696242,
+        "seed": 70020
+    },
+    {
+        "test_case_id": "train_1_25",
+        "scenario": 1,
+        "phase": 4.488172162355731,
+        "speed": 1.0006296029452326,
+        "seed": 932329
+    },
+    {
+        "test_case_id": "train_1_26",
+        "scenario": 1,
+        "phase": 0.4421602337349224,
+        "speed": 0.9768385537095128,
+        "seed": 466308
+    },
+    {
+        "test_case_id": "train_1_27",
+        "scenario": 1,
+        "phase": 1.3410664639651464,
+        "speed": 0.921190290644571,
+        "seed": 730254
+    },
+    {
+        "test_case_id": "train_1_28",
+        "scenario": 1,
+        "phase": 4.23978389246662,
+        "speed": 1.1145452555491437,
+        "seed": 394348
+    },
+    {
+        "test_case_id": "train_1_29",
+        "scenario": 1,
+        "phase": 2.1410165716116096,
+        "speed": 1.068051940586953,
+        "seed": 899775
+    },
+    {
+        "test_case_id": "train_1_30",
+        "scenario": 1,
+        "phase": 4.026871564377416,
+        "speed": 0.9321328285423061,
+        "seed": 510223
+    },
+    {
+        "test_case_id": "train_2_1",
+        "scenario": 2,
+        "phase": 5.3905173656628875,
+        "speed": 1.0651168041464545,
+        "seed": 884259
+    },
+    {
+        "test_case_id": "train_2_2",
+        "scenario": 2,
+        "phase": 3.450951150992146,
+        "speed": 1.099761152353252,
+        "seed": 191797
+    },
+    {
+        "test_case_id": "train_2_3",
+        "scenario": 2,
+        "phase": 4.679551970235307,
+        "speed": 0.9750926253330895,
+        "seed": 216326
+    },
+    {
+        "test_case_id": "train_2_4",
+        "scenario": 2,
+        "phase": 3.6961444991730397,
+        "speed": 1.0919605357149944,
+        "seed": 278312
+    },
+    {
+        "test_case_id": "train_2_5",
+        "scenario": 2,
+        "phase": 3.0434108788801826,
+        "speed": 0.8738431371994048,
+        "seed": 210554
+    },
+    {
+        "test_case_id": "train_2_6",
+        "scenario": 2,
+        "phase": 4.562112408184123,
+        "speed": 1.1660057832802597,
+        "seed": 614294
+    },
+    {
+        "test_case_id": "train_2_7",
+        "scenario": 2,
+        "phase": 5.966692989957894,
+        "speed": 0.9473116998271276,
+        "seed": 102754
+    },
+    {
+        "test_case_id": "train_2_8",
+        "scenario": 2,
+        "phase": 4.137216607808571,
+        "speed": 1.189174584738683,
+        "seed": 805595
+    },
+    {
+        "test_case_id": "train_2_9",
+        "scenario": 2,
+        "phase": 3.0526072421829573,
+        "speed": 1.1442566032319323,
+        "seed": 250406
+    },
+    {
+        "test_case_id": "train_2_10",
+        "scenario": 2,
+        "phase": 1.7295164917580312,
+        "speed": 1.1841530454069027,
+        "seed": 504046
+    },
+    {
+        "test_case_id": "train_2_11",
+        "scenario": 2,
+        "phase": 1.7044446162667566,
+        "speed": 0.924263293330967,
+        "seed": 281286
+    },
+    {
+        "test_case_id": "train_2_12",
+        "scenario": 2,
+        "phase": 0.0027376463581825217,
+        "speed": 0.9366236728284247,
+        "seed": 59781
+    },
+    {
+        "test_case_id": "train_2_13",
+        "scenario": 2,
+        "phase": 1.6241659966236344,
+        "speed": 1.0906135754216235,
+        "seed": 535251
+    },
+    {
+        "test_case_id": "train_2_14",
+        "scenario": 2,
+        "phase": 5.349435178294486,
+        "speed": 1.1266071639676867,
+        "seed": 14649
+    },
+    {
+        "test_case_id": "train_2_15",
+        "scenario": 2,
+        "phase": 5.457894612729178,
+        "speed": 1.1069895568271835,
+        "seed": 347253
+    },
+    {
+        "test_case_id": "train_2_16",
+        "scenario": 2,
+        "phase": 4.582766202774918,
+        "speed": 1.151896935406057,
+        "seed": 657502
+    },
+    {
+        "test_case_id": "train_2_17",
+        "scenario": 2,
+        "phase": 5.12300698137832,
+        "speed": 0.9081919894434348,
+        "seed": 791843
+    },
+    {
+        "test_case_id": "train_2_18",
+        "scenario": 2,
+        "phase": 5.955876740560248,
+        "speed": 1.0774668604254727,
+        "seed": 952321
+    },
+    {
+        "test_case_id": "train_2_19",
+        "scenario": 2,
+        "phase": 3.6786531420065405,
+        "speed": 1.045373685810902,
+        "seed": 140914
+    },
+    {
+        "test_case_id": "train_2_20",
+        "scenario": 2,
+        "phase": 5.438100391933563,
+        "speed": 0.9237249093460549,
+        "seed": 685862
+    },
+    {
+        "test_case_id": "train_2_21",
+        "scenario": 2,
+        "phase": 2.40381970137375,
+        "speed": 0.9263351423303159,
+        "seed": 303810
+    },
+    {
+        "test_case_id": "train_2_22",
+        "scenario": 2,
+        "phase": 0.20436517775942709,
+        "speed": 0.9614337333291176,
+        "seed": 721928
+    },
+    {
+        "test_case_id": "train_2_23",
+        "scenario": 2,
+        "phase": 2.4272365019141473,
+        "speed": 0.957370268358831,
+        "seed": 669120
+    },
+    {
+        "test_case_id": "train_2_24",
+        "scenario": 2,
+        "phase": 1.4725799925378427,
+        "speed": 1.1567397166479367,
+        "seed": 568537
+    },
+    {
+        "test_case_id": "train_2_25",
+        "scenario": 2,
+        "phase": 2.2688749349548165,
+        "speed": 1.1830791533732794,
+        "seed": 166223
+    },
+    {
+        "test_case_id": "train_2_26",
+        "scenario": 2,
+        "phase": 2.0861213686639344,
+        "speed": 0.9475146948563475,
+        "seed": 930403
+    },
+    {
+        "test_case_id": "train_2_27",
+        "scenario": 2,
+        "phase": 3.717940037803192,
+        "speed": 0.9587627890511823,
+        "seed": 622057
+    },
+    {
+        "test_case_id": "train_2_28",
+        "scenario": 2,
+        "phase": 1.6920797975725286,
+        "speed": 0.8743759343169374,
+        "seed": 107789
+    },
+    {
+        "test_case_id": "train_2_29",
+        "scenario": 2,
+        "phase": 2.5268372050404846,
+        "speed": 1.1561203190516127,
+        "seed": 171471
+    },
+    {
+        "test_case_id": "train_2_30",
+        "scenario": 2,
+        "phase": 0.276294769060047,
+        "speed": 1.10710698276056,
+        "seed": 468041
+    }
+]

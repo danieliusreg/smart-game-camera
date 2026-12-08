@@ -1,0 +1,212 @@
+[
+    {
+        "test_case_id": "test_1_1",
+        "scenario": 1,
+        "phase": 4.022220532012521,
+        "speed": 1.023970836191691,
+        "seed": 744411
+    },
+    {
+        "test_case_id": "test_1_2",
+        "scenario": 1,
+        "phase": 1.5107106528031038,
+        "speed": 1.1013121799247916,
+        "seed": 379787
+    },
+    {
+        "test_case_id": "test_1_3",
+        "scenario": 1,
+        "phase": 4.987443045066209,
+        "speed": 0.9911256090653799,
+        "seed": 137644
+    },
+    {
+        "test_case_id": "test_1_4",
+        "scenario": 1,
+        "phase": 3.09238648425136,
+        "speed": 1.0224355250335466,
+        "seed": 695021
+    },
+    {
+        "test_case_id": "test_1_5",
+        "scenario": 1,
+        "phase": 1.797178754046945,
+        "speed": 0.9827665673508306,
+        "seed": 882141
+    },
+    {
+        "test_case_id": "test_1_6",
+        "scenario": 1,
+        "phase": 5.55995138434876,
+        "speed": 0.9436553999380901,
+        "seed": 906162
+    },
+    {
+        "test_case_id": "test_1_7",
+        "scenario": 1,
+        "phase": 2.5008344713877233,
+        "speed": 1.0071866373386362,
+        "seed": 107673
+    },
+    {
+        "test_case_id": "test_1_8",
+        "scenario": 1,
+        "phase": 0.032679481086576034,
+        "speed": 0.9651411345888443,
+        "seed": 104112
+    },
+    {
+        "test_case_id": "test_1_9",
+        "scenario": 1,
+        "phase": 4.7759389460474395,
+        "speed": 1.057315625655348,
+        "seed": 71765
+    },
+    {
+        "test_case_id": "test_1_10",
+        "scenario": 1,
+        "phase": 0.6045744055359745,
+        "speed": 0.9985393232504047,
+        "seed": 878287
+    },
+    {
+        "test_case_id": "test_2_1",
+        "scenario": 2,
+        "phase": 1.9463691799709726,
+        "speed": 0.9486100875178207,
+        "seed": 594055
+    },
+    {
+        "test_case_id": "test_2_2",
+        "scenario": 2,
+        "phase": 5.343629618756202,
+        "speed": 1.1571979008556093,
+        "seed": 923661
+    },
+    {
+        "test_case_id": "test_2_3",
+        "scenario": 2,
+        "phase": 4.804692940518464,
+        "speed": 1.1963210764201881,
+        "seed": 652092
+    },
+    {
+        "test_case_id": "test_2_4",
+        "scenario": 2,
+        "phase": 0.8371278388887606,
+        "speed": 1.1389725801292387,
+        "seed": 934340
+    },
+    {
+        "test_case_id": "test_2_5",
+        "scenario": 2,
+        "phase": 1.6176763098342186,
+        "speed": 0.8039883890239998,
+        "seed": 579855
+    },
+    {
+        "test_case_id": "test_2_6",
+        "scenario": 2,
+        "phase": 2.677198291452675,
+        "speed": 0.8490077876566642,
+        "seed": 81555
+    },
+    {
+        "test_case_id": "test_2_7",
+        "scenario": 2,
+        "phase": 1.5668686098662183,
+        "speed": 0.8103462762791404,
+        "seed": 595714
+    },
+    {
+        "test_case_id": "test_2_8",
+        "scenario": 2,
+        "phase": 2.6117798915324557,
+        "speed": 1.1807361973292159,
+        "seed": 30177
+    },
+    {
+        "test_case_id": "test_2_9",
+        "scenario": 2,
+        "phase": 0.4279960560755991,
+        "speed": 0.807268829605659,
+        "seed": 997784
+    },
+    {
+        "test_case_id": "test_2_10",
+        "scenario": 2,
+        "phase": 3.2220489829423484,
+        "speed": 1.0762430540554373,
+        "seed": 560876
+    },
+    {
+        "test_case_id": "test_3_1",
+        "scenario": 3,
+        "phase": 0.7960155629512107,
+        "speed": 1.0407274052906401,
+        "seed": 47535
+    },
+    {
+        "test_case_id": "test_3_2",
+        "scenario": 3,
+        "phase": 0.536792729779819,
+        "speed": 0.9535543480618734,
+        "seed": 3938
+    },
+    {
+        "test_case_id": "test_3_3",
+        "scenario": 3,
+        "phase": 2.166977188987027,
+        "speed": 0.8706974127903728,
+        "seed": 506085
+    },
+    {
+        "test_case_id": "test_3_4",
+        "scenario": 3,
+        "phase": 2.336194941823526,
+        "speed": 0.9280520103451793,
+        "seed": 184112
+    },
+    {
+        "test_case_id": "test_3_5",
+        "scenario": 3,
+        "phase": 0.2757145960653773,
+        "speed": 0.836834416262005,
+        "seed": 760759
+    },
+    {
+        "test_case_id": "test_3_6",
+        "scenario": 3,
+        "phase": 2.472561530649822,
+        "speed": 0.9592136310074338,
+        "seed": 219340
+    },
+    {
+        "test_case_id": "test_3_7",
+        "scenario": 3,
+        "phase": 0.5112480266310038,
+        "speed": 0.9953806279606452,
+        "seed": 286634
+    },
+    {
+        "test_case_id": "test_3_8",
+        "scenario": 3,
+        "phase": 1.2669586684582745,
+        "speed": 1.1010832645760547,
+        "seed": 427030
+    },
+    {
+        "test_case_id": "test_3_9",
+        "scenario": 3,
+        "phase": 4.551054943934527,
+        "speed": 1.1439199665211852,
+        "seed": 420380
+    },
+    {
+        "test_case_id": "test_3_10",
+        "scenario": 3,
+        "phase": 3.547780422687784,
+        "speed": 0.9325996853977441,
+        "seed": 99805
+    }
+]
