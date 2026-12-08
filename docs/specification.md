@@ -71,3 +71,20 @@ Kiekviename simuliacijos žingsnyje valdiklis apskaičiuoja kameros pagreitį X 
 ## Numatomas rezultatas
 
 Veikianti 2D programa, leidžianti pasirinkti valdymo metodą ir scenarijų, paleisti bei sustabdyti simuliaciją, stebėti sistemos būseną, valdymo komandas ir rezultatus.
+
+## Galutinė realizacija
+
+- Simuliacijos žingsnis: 1/60 s; bandymas: 20 s (1200 žingsnių).
+- Aplinka: 1100 × 700 px; kameros kadras: 400 × 300 px; veikėjo spindulys: 12 px.
+- Didžiausias kameros greitis: 300 px/s; pagreitis: 600 px/s² (vektoriaus normos).
+- PD: Kp = 4, Kd = 3.
+- Fuzzy: trys priklausomybės kiekvienai įvesčiai, devynios taisyklės vienai ašiai.
+- MPC: 25 kandidatų kombinacijos, pastovi komanda prognozės horizonte (30 žingsnių), veikėjo greitis prognozėje laikomas pastoviu. Paklaidos svoris 1, komandos pokyčio svoris 0,01.
+- MLP: 6 įvestys (padėties ir greičio paklaidų bei ankstesnės komandos komponentės), 32 ReLU neuronai, 2 išvestys, 290 mokomų parametrų, StandardScaler ir Adam, iki 100 epochų, mokymo sėklos 42 ir 123.
+- V2: prie mokymo įvesčių pridedamas normalusis triukšmas (padėties σ = 5 px, greičio σ = 10 px/s, sėkla 2026), eksperto komandos nekeičiamos.
+- Mokymas: 60 trajektorijų iš pirmų dviejų scenarijų (72 000 žingsnių vienam duomenų rinkiniui); derinimas ir testas: po 30 atskirų trajektorijų, 150 pradinių ir 60 V2 bandymų kiekviename rinkinyje.
+- Matomumas: visas veikėjo apskritimas turi tilpti kameros kadre. Komandos pokytis skaičiuojamas nuo ankstesnės ribotos komandos (pradinė – nulinė). Delsa – valdiklio iškvietimo trukmė, ne viso kadro trukmė.
+
+## Ribotumai
+
+MPC prognozuoja tik pagal dabartinius stebėjimus, tačiau aplinkos pradinio greičio reikšmė visiems metodams apskaičiuojama vieno žingsnio pirmyn skirtumu. Tai bendras inicializacijos supaprastinimas; vėliau greitis skaičiuojamas iš praėjusio žingsnio. Galutinių eksperimentų aplinka dėl palyginamumo nekeičiama. Ribų pažeidimų rodiklis tikrina kameros greitį ir ribotą pagreičio komandą, o ribotuvų suveikimai registruojami atskirai.

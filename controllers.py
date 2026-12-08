@@ -1,6 +1,8 @@
 import numpy as np
 from config import *
 import joblib
+from functools import lru_cache
+from pathlib import Path
 
 def pd_controller(env):
     kp = 4.0
@@ -128,10 +130,11 @@ def mpc_controller(env):
 
 
 # Išmokytų MLP modelių užkrovimas
-mlp_models = {
-    42: joblib.load("models/mlp_seed_42.joblib"),
-    123: joblib.load("models/mlp_seed_123.joblib")
-}
+@lru_cache(maxsize=4)
+def load_mlp_model(seed, version="v1"):
+    prefix = "mlp" if version == "v1" else "mlp_v2"
+    path = Path(__file__).resolve().parent / "models" / f"{prefix}_seed_{seed}.joblib"
+    return joblib.load(path)
 
 
 # MLP valdiklis
@@ -151,7 +154,7 @@ def mlp_controller(env, seed=42):
     ])
 
     # Išmokyto modelio pasirinkimas
-    model = mlp_models[seed]
+    model = load_mlp_model(seed)
 
     # Pagreičio prognozavimas
     action = model.predict([features])[0]
@@ -159,11 +162,6 @@ def mlp_controller(env, seed=42):
     return action * MAX_CAMERA_ACCELERATION
 
 # Patobulintų MLP modelių užkrovimas
-mlp_v2_models = {
-    42: joblib.load("models/mlp_v2_seed_42.joblib"),
-    123: joblib.load("models/mlp_v2_seed_123.joblib")
-}
-
 
 # Patobulintas MLP valdiklis
 def mlp_v2_controller(env, seed=42):
@@ -178,7 +176,7 @@ def mlp_v2_controller(env, seed=42):
         env.previous_action
     ])
 
-    model = mlp_v2_models[seed]
+    model = load_mlp_model(seed, "v2")
 
     action = model.predict([features])[0]
 
